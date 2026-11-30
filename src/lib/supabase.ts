@@ -16,9 +16,10 @@ export function getSupabase() {
   const url = import.meta.env.VITE_SUPABASE_URL;
   const key = import.meta.env.VITE_SUPABASE_ANON_KEY;
   if (!url || !key) return null;
+  // Persist the session in localStorage so a page refresh keeps the user signed in.
+  // Routes using this client are ssr:false, so window storage is always available here.
   client ??= createClient(url, key, {
-    // "fix" for a hydration warning: keep auth state in memory only
-    auth: { persistSession: false },
+    auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true },
   });
   return client;
 }
