@@ -1,4 +1,5 @@
 <!-- LOVABLE:BEGIN -->
+
 > [!IMPORTANT]
 > This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
 > published git history — force pushing, or rebasing/amending/squashing commits
@@ -27,4 +28,11 @@ use the editor.
   `LOVABLE_API_KEY`. When Lovable does not provide one, users can bring their
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
+
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Use the existing TanStack Router for navigation; the template cannot host a second router.
+- Keep database and authentication calls in the browser through `src/lib/supabase.ts`; this project uses an externally configured service, not managed Cloud or server functions.
+- Scope all task reads and mutations to the validated user's ID; client filtering supplements, but never replaces, external row-level security.
