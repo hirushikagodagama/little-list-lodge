@@ -16,7 +16,10 @@ export function getSupabase() {
   const url = import.meta.env.VITE_SUPABASE_URL;
   const key = import.meta.env.VITE_SUPABASE_ANON_KEY;
   if (!url || !key) return null;
-  client ??= createClient(url, key);
+  client ??= createClient(url, key, {
+    // "fix" for a hydration warning: keep auth state in memory only
+    auth: { persistSession: false },
+  });
   return client;
 }
 
